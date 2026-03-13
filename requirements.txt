@@ -1,0 +1,12 @@
+networkx
+transformers
+torch
+aiohttp
+beautifulsoup4
+tqdm
+pandas
+requests
+matplotlib
+sentence-transformers
+scikit-learn
+python-Levenshtein

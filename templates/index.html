@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethnos - Explorateur de Noms & Prénoms</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.26.0/cytoscape.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="glass-bg"></div>
+
+    <header>
+        <div class="logo">ETHNOS</div>
+        <div class="header-search hidden" id="header-search">
+            <!-- Discret search for later visibility if needed -->
+        </div>
+    </header>
+
+    <div id="welcome-message" class="hero-container">
+        <div class="hero-content">
+            <h1 class="glitch-text">Découvrez l'histoire de votre identité</h1>
+            <p>Explorez l'étymologie, la géographie et les liens de votre nom ou prénom.</p>
+
+            <div class="hero-search-box">
+                <div class="search-container">
+                    <div class="search-group">
+                        <input type="text" id="prenom-input" placeholder="Prénom...">
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="search-group">
+                        <input type="text" id="nom-input" placeholder="Nom de famille...">
+                        <div class="input-glow"></div>
+                    </div>
+                    <button id="search-btn">Explorer</button>
+                </div>
+            </div>
+            <div class="hero-stats" id="hero-stats">
+                <!-- Stats will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <main id="results-area" class="hidden">
+        <section class="info-section">
+            <div id="prenom-card" class="card hidden staggered-entry">
+                <h2>Prénom: <span class="highlight" id="res-prenom-title"></span></h2>
+                <div class="chip-container" id="prenom-variants"></div>
+                <div class="text-content" id="res-prenom-text"></div>
+            </div>
+            <div id="nom-card" class="card hidden staggered-entry">
+                <h2>Nom: <span class="highlight" id="res-nom-title"></span></h2>
+                <div class="chip-container" id="nom-variants"></div>
+                <div class="text-content" id="res-nom-text"></div>
+            </div>
+        </section>
+
+        <section class="viz-section">
+            <!-- Row 1: Networks -->
+            <div id="cy-prenom-card" class="card viz-card staggered-entry">
+                <h3>Réseau des Origines (Prénoms)</h3>
+                <div id="cy-prenom-container" class="viz-content"></div>
+            </div>
+            <div id="cy-nom-card" class="card viz-card staggered-entry">
+                <h3>Réseau des Origines (Noms)</h3>
+                <div id="cy-nom-container" class="viz-content"></div>
+            </div>
+
+            <!-- Row 2: Maps -->
+            <div id="nom-card" class="card info-card staggered-entry hidden">
+                <div class="card-header">
+                    <h2 id="res-nom-title">Nom</h2>
+                    <span class="badge">Nom de Famille</span>
+                </div>
+                <div id="nom-variants" class="chips-container"></div>
+                <!-- New section for linked departments -->
+                <div id="nom-dpts-container" class="dpts-list hidden">
+                    <strong>Berceaux potentiels :</strong>
+                    <div id="nom-dpts" class="chips-container mini"></div>
+                </div>
+                <div class="scroll-area">
+                    <div id="res-nom-text" class="text-content"></div>
+                </div>
+            </div>
+            <div id="map-prenom-card" class="card viz-card staggered-entry">
+                <div class="card-header">
+                    <h3>Distribution des Prénoms de Naissance</h3>
+                    <div class="range-container">
+                        <select id="year-start" class="year-dropdown mini"></select>
+                        <span class="range-sep">à</span>
+                        <select id="year-end" class="year-dropdown mini"></select>
+                    </div>
+                </div>
+                <div id="map-prenom-container" class="viz-content"></div>
+            </div>
+            <div id="map-nom-card" class="card viz-card staggered-entry">
+                <div class="card-header">
+                    <h3>Origines des Noms de Famille</h3>
+                </div>
+                <div id="map-nom-container" class="viz-content"></div>
+            </div>
+        </section>
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+prenoms-2024-dpt.csv
+~$*.pptx
+data/noms/raw.json
+data/prenoms/raw.json
